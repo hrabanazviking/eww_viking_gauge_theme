@@ -171,3 +171,16 @@ Default branch `main` at [`59ee6393e09c`](https://github.com/hrabanazviking/eww_
 
 1. In eww.yuck defpoll sys and scripts/sysinfo.defaults.json, include a static check that the literal initial JSON contains equal key sets and compatible value shapes with the collector defaults; verify intentional schema drift produces a targeted error.
 2. In eww.yuck defwidget ring, define the displayed rounded value and visual progress as separate fields with a bounded progress value so text and graphics stay interpretable when supplied data is outside the documented range; test synthetic values below zero, above 100 and ordinary values.
+
+## 2026-12-28
+
+Default branch `main` at [`6163ab70a753`](https://github.com/hrabanazviking/eww_viking_gauge_theme/tree/6163ab70a753887d266b21ad672ab0121c1f1886); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: scripts/sysinfo.py, eww.yuck.
+
+1. In scripts/sysinfo.py cpu_percentages, reject a previous snapshot whose counter vector has a different length than the current vector after a kernel field-layout change, rather than subtracting sums that represent different fields; test a cache with fewer counters and a matching pair.
+2. In scripts/sysinfo.py cpu_freq_temp, ignore negative or implausible frequency readings as unavailable input rather than averaging a malformed sysfs fixture into ordinary samples; test negative and valid readings without touching live sensors.
+3. In scripts/sysinfo.py gpu_info, differentiate physical video-memory capacity from current used memory when inconsistent (used greater than total), reporting invalid observation instead of a valid percentage; test a stub multi-field row with over-capacity figures.
+4. In scripts/sysinfo.py collect, validate the defaults document's top-level type and required shape before use and produce a targeted startup diagnostic when absent/malformed; test a complete defaults fixture and one with a non-list CPU field.
+
+Limitations: Static source review only; no tests run or repository changes.
