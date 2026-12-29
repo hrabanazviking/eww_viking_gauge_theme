@@ -184,3 +184,17 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: scripts
 4. In scripts/sysinfo.py collect, validate the defaults document's top-level type and required shape before use and produce a targeted startup diagnostic when absent/malformed; test a complete defaults fixture and one with a non-list CPU field.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+## 2026-12-29
+
+Default branch `main` at [`5fa03833c780`](https://github.com/hrabanazviking/eww_viking_gauge_theme/tree/5fa03833c7800a781b69926e7323ffcb125622ae); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: scripts/sysinfo.py collectors and eww.yuck..
+
+1. In cpu_percentages, store a sample timestamp and boot identity with counter cache so a previous-boot sample with coincidentally increasing counters is not treated as a valid interval; fixture a cache from a different boot.
+2. In cpu_percentages, avoid clamping inconsistent idle delta greater than total delta into apparent idle reading; test synthetic counter discontinuity and ordinary interval.
+3. In memory_info, record whether swap is configured separately from swap utilization rather than displaying zero usage equivalently for no swap and unused configured swap; test both cases.
+4. In top_processes, aggregate or label duplicate command-name rows with an explicit stable per-process identifier when the widget shows multiple identical names; test two processes with identical command text.
+5. In collect, tag each metric group with observation age and source status rather than silently replacing failed collector values with indistinguishable defaults; test one failing and two healthy collectors.
+
+Limitations: Static source review only; no tests run or repository changes.
