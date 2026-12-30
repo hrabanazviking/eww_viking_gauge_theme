@@ -198,3 +198,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: scripts
 5. In collect, tag each metric group with observation age and source status rather than silently replacing failed collector values with indistinguishable defaults; test one failing and two healthy collectors.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+
+## 2026-12-30
+
+Default branch `main` at [`120c7061e878`](https://github.com/hrabanazviking/eww_viking_gauge_theme/tree/120c7061e878c9f775f186c801f5317c626931dc); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: scripts/sysinfo.py, eww.yuck; cumulative ledger; second sample: tests/test_sysinfo.py, eww.scss
+
+1. **scripts/sysinfo.py cpu_percentages** — Detect individual counter decreases even when aggregate total still rises
+   - Payoff: Avoids an inconsistent interval published as ordinary CPU utilization
+   - Check: Fixture one decreasing component while other component increases.
+2. **scripts/sysinfo.py top_processes** — Parse candidate rows until n valid rows have been collected rather than slicing the raw output first
+   - Payoff: Avoids blank or malformed rows reducing the displayed valid rankings
+   - Check: Fixture malformed first line followed by n valid rows.
+3. **scripts/sysinfo.py gpu_info** — Treat unexpected extra CSV columns as malformed unless parsed by a real CSV parser with specified header schema
+   - Payoff: Prevents shifted metrics if adapter display name includes a comma
+   - Check: Stub quoted device name with comma and malformed unquoted row.
+4. **scripts/sysinfo.py cpu_freq_temp** — Permit signed Celsius readings in parsing rather than assuming positive values from the sensor
+   - Payoff: Avoids incorrectly replacing genuine negative readings with default temperature
+   - Check: Stub sensor output negative and ordinary Celsius.
+5. **eww.yuck section and ring CPU display** — Provide a numeric CPU ID alongside rune-only individual core labels for troubleshooting
+   - Payoff: Makes the widget map directly to system telemetry identifiers
+   - Check: Check a fixture mapping cpu0 through cpu7 to distinct visible labels.
+6. **tests/test_sysinfo.py test_corrupt_cpu_cache_is_replaced** — Assert the newly replaced cache is the exact read snapshot rather than merely contains cpu0
+   - Payoff: Catches partial baseline persistence
+   - Check: Fixture two CPU vectors and compare entire parsed cache.
+7. **tests/test_sysinfo.py CollectorTests** — Cover fresh cache creation failure when the cache directory is unwritable but proc data remains valid
+   - Payoff: Ensures sampler still returns shaped payload under a storage error
+   - Check: Mock _atomic_cache raising OSError, verify values and average.
+8. **eww.scss $blood palette and .ring-big** — Introduce a named critical-state selector keyed to the documented threshold with distinct label cue in addition to color
+   - Payoff: Makes the existing critical palette semantic rather than unused
+   - Check: Style fixture at 79%,80%,81% and ordinary state.
+9. **eww.scss rune font-family group** — Create a snapshot test checking that runnable font fallback actually contains every used rune in the widget
+   - Payoff: Avoids unexpected missing-glyph boxes on different desktops
+   - Check: Compare mock font inventory with complete and incomplete glyph coverage.
+10. **eww.scss .footer and .footer-runes** — Avoid inherited border and top padding being applied twice because both the footer box and inner label share .footer class
+   - Payoff: Preserves expected panel height
+   - Check: Inspect GTK style fixture for parent and nested label.
+
+Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
+
