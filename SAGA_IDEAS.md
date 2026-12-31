@@ -239,3 +239,25 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: scripts
 
 Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`0208117000ea`](https://github.com/hrabanazviking/eww_viking_gauge_theme/tree/0208117000ea21efb480a2eb6d0b0e2e5668ac01); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **scripts/sysinfo.py gpu_info** — Return selected device identity separately from shortened display name
+   - Payoff: Distinguishes presentation and underlying sample source
+   - Check: Mock GPU names producing same shortened label.
+2. **scripts/sysinfo.py gpu_info** — Handle query output via structured CSV parsing with exact field count
+   - Payoff: Resolves quoted commas and malformed rows predictably
+   - Check: Mock quoted device name and extra column.
+3. **scripts/sysinfo.py top_processes** — Expose validated requested row count and number returned separately
+   - Payoff: Makes sparse process data distinguishable from padding
+   - Check: Mock two rows for five requested.
+4. **scripts/sysinfo.py collect** — Partition CPU metadata and uptime collection into separate exception boundaries
+   - Payoff: One failed temperature probe need not suppress uptime
+   - Check: Mock failing temp collector and working uptime.
+
+Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
