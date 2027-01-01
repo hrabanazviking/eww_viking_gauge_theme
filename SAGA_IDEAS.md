@@ -261,3 +261,40 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Mock failing temp collector and working uptime.
 
 Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`49a634eb8178`](https://github.com/hrabanazviking/eww_viking_gauge_theme/tree/49a634eb8178a3905eb15a88e1d8bd7d543b24ee); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **scripts/sysinfo.py cpu_percentages** — Sampler coverage metadata: Emit count of sampled logical cores separate from display slots
+   - Payoff: Clarifies averages when hardware has fewer visible counters
+   - Check: Fixture four actual cores with eight display slots..
+2. **scripts/sysinfo.py gpu_info** — Unavailable metric masks: Return distinct availability for optional individual GPU power and temperature fields
+   - Payoff: Distinguishes supported device with missing sensor from true zero
+   - Check: Fixture GPU response with unavailable power and ordinary utilization..
+3. **scripts/sysinfo.py uptime_short** — Clock presentation contract: Expose raw uptime seconds separately from rounded display text
+   - Payoff: Allows external consumers to compare elapsed time without parsing display
+   - Check: Check minute/day boundary formatting and raw seconds..
+4. **scripts/sysinfo.defaults.json** — Defaults schema version: Add version metadata shared with collector and initial widget data
+   - Payoff: Makes compatible schema changes identifiable
+   - Check: Compare generated payload and initial widget key contract..
+5. **scripts/sysinfo.defaults.json** — Placeholder state semantics: Mark placeholder rows distinct from measured process rows
+   - Payoff: Avoids reporting defaults as real zero-use processes
+   - Check: Fixture empty and populated process lists..
+6. **tests/test_sysinfo.py CollectorTests** — Full collector fixture: Stub frequency, uptime, GPU, disk and process probes in fallback-shape test
+   - Payoff: Keeps test independent of host hardware and subprocess availability
+   - Check: Review all fixture dependencies and compare two simulated machines..
+7. **tests/test_sysinfo.py CollectorTests** — Defaults parity fixture: Check each required key from widget initial data against fallback JSON keys
+   - Payoff: Catches drift when adding widget fields
+   - Check: Synthetic removed key fails; complete set passes..
+8. **eww.scss .panel** — Readable scale preset: Expose coordinated spacing/font scale tokens for larger text
+   - Payoff: Allows layout tuning without editing every class
+   - Check: Fixture 100% and 125% panel sizes..
+9. **eww.yuck defwindow gungnir-gauges** — Monitor placement parameter: Make monitor index and window offsets explicit user preferences with existing defaults
+   - Payoff: Improves multi-monitor installation portability
+   - Check: Render config fixture for two monitor layouts..
+
+Coverage note: 9 qualifying public proposals; bounded sample, no code changes or tests executed.
